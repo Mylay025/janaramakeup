@@ -15,15 +15,12 @@ import {
   Info,
 } from 'lucide-react';
 import {
-  loadSiteConfig,
-  saveSiteConfig,
+  DEFAULT_SITE_CONFIG,
   isSafeUrl,
   isSafeImageUrl,
-  type JanaSiteConfig,
   type HighlightIconName,
 } from './data/siteConfig';
 import { WhatsAppIcon, SubtleMapArtwork, ServiceCustomIcon } from './components/Icons';
-import { ConfigDrawer } from './components/ConfigDrawer';
 
 function HighlightIcon({ name }: { name: HighlightIconName }) {
   switch (name) {
@@ -45,8 +42,7 @@ function HighlightIcon({ name }: { name: HighlightIconName }) {
 }
 
 export default function App() {
-  const [config, setConfig] = useState<JanaSiteConfig>(() => loadSiteConfig());
-  const [editorOpen, setEditorOpen] = useState(false);
+  const config = DEFAULT_SITE_CONFIG;
   const [profileImgFailed, setProfileImgFailed] = useState(false);
   const [failedStudioIndexes, setFailedStudioIndexes] = useState<Record<number, boolean>>({});
   const [failedProdIds, setFailedProdIds] = useState<Record<string, boolean>>({});
@@ -81,13 +77,6 @@ export default function App() {
   useEffect(() => {
     setFailedStudioIndexes({});
   }, [config.studioPhotoUrl, config.studioPhotoUrls]);
-
-  const handleSaveConfig = (next: JanaSiteConfig) => {
-    setConfig(next);
-    setFailedProdIds({});
-    setFailedStudioIndexes({});
-    saveSiteConfig(next);
-  };
 
   const directionsHref =
     config.mapsDirectionsUrl && isSafeUrl(config.mapsDirectionsUrl)
@@ -600,13 +589,6 @@ export default function App() {
           <p className="mt-3 text-[11px] text-[#6E675C]">
             © {new Date().getFullYear()} {config.brandName}
           </p>
-          <button
-            type="button"
-            onClick={() => setEditorOpen(true)}
-            className="mt-3 text-[11px] text-[#6E675C] underline decoration-[#6E675C]/40 underline-offset-4 transition-colors hover:text-[#C9A45C]"
-          >
-            Configurar página
-          </button>
           </div>
         </footer>
       </main>
@@ -623,13 +605,6 @@ export default function App() {
       >
         <WhatsAppIcon className="h-7 w-7" />
       </a>
-
-      <ConfigDrawer
-        open={editorOpen}
-        config={config}
-        onClose={() => setEditorOpen(false)}
-        onSave={handleSaveConfig}
-      />
     </div>
   );
 }
