@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --color-obsidian: #050505;
+  --color-obsidian-card: #0e0d0b;
+  --color-obsidian-elevated: #141210;
+  --color-gold-light: #e7cc8f;
+  --color-gold: #c9a45c;
+  --color-gold-deep: #9c7634;
+  --color-ivory: #f5f1e8;
+  --color-muted: #9e9689;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #050505;
+  color: #f5f1e8;
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: #050505;
+  color: #f5f1e8;
+  overflow-x: hidden;
+}
+
+/* Luminous dark-and-gold ambient backdrop inspired by luxury editorial pages */
+.ambient-gold-canvas {
+  background-color: #050505;
+  background-image:
+    radial-gradient(65% 420px at 50% -60px, rgba(201, 164, 92, 0.22) 0%, rgba(201, 164, 92, 0.06) 45%, transparent 78%),
+    radial-gradient(50% 340px at 85% 42%, rgba(201, 164, 92, 0.08) 0%, transparent 70%),
+    radial-gradient(55% 360px at 15% 74%, rgba(201, 164, 92, 0.09) 0%, transparent 72%),
+    radial-gradient(60% 380px at 50% 100%, rgba(201, 164, 92, 0.14) 0%, transparent 76%);
+}
+
+/* Metallic gold button surface */
+.gold-surface {
+  background-image: linear-gradient(135deg, #ebd39a 0%, #c9a45c 48%, #a67f36 100%);
+  box-shadow:
+    0 12px 32px -12px rgba(201, 164, 92, 0.55),
+    inset 0 1px 0 rgba(255, 248, 224, 0.45);
+}
+
+.gold-surface:hover {
+  background-image: linear-gradient(135deg, #f2dcab 0%, #d4af66 48%, #b38b3e 100%);
+  box-shadow:
+    0 16px 36px -12px rgba(201, 164, 92, 0.68),
+    inset 0 1px 0 rgba(255, 248, 224, 0.58);
+}
+
+/* Dark graphite card surface with restrained hairline border */
+.dark-luxury-card {
+  background: linear-gradient(180deg, rgba(22, 20, 17, 0.94) 0%, rgba(12, 11, 9, 0.98) 100%);
+  border: 1px solid rgba(201, 164, 92, 0.18);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark-luxury-card:hover {
+  border-color: rgba(201, 164, 92, 0.42);
+}
+
+/* Subtle gold hairline divider */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(201, 164, 92, 0.38) 50%, transparent 100%);
+}
+
+/* Subtle gold ring around avatar and emblem */
+.gold-ring {
+  background: linear-gradient(145deg, #f0d79e 0%, #c9a45c 45%, #755521 100%);
+  box-shadow:
+    0 0 36px rgba(201, 164, 92, 0.24),
+    0 10px 28px rgba(0, 0, 0, 0.65);
+}
+
+/* Hide scrollbars cleanly for horizontal Reels gallery */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

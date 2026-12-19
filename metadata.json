@@ -1,0 +1,6 @@
+{
+  "name": "Jana Makeup",
+  "description": "Landing page oficial da maquiadora Jana Makeup com agendamento via WhatsApp, serviços, produções no Instagram e localização.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
