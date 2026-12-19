@@ -93,27 +93,27 @@ export default function App() {
     config.mapEmbedUrl.trim().startsWith('https://maps.google.com/');
 
   return (
-    <div className="ambient-gold-canvas min-h-screen w-full text-[#F5F1E8]">
+    <div className="ambient-gold-canvas min-h-[100dvh] w-full overflow-x-clip text-[#F5F1E8]">
       {/* Mobile-first vertical column faithful to the reference model */}
       <main className="mx-auto w-full max-w-[440px] px-5 pt-10 pb-28 sm:pt-12">
         {/* ============================================================
             1. PRIMEIRA SEÇÃO — CABEÇALHO
            ============================================================ */}
-        <header className="flex flex-col items-center text-center">
+        <header className="isolate flex flex-col items-center text-center">
           {/* Top ambient glow ring + circular portrait frame */}
           <div className="relative flex flex-col items-center">
             <div
-              className="gold-ring h-[132px] w-[132px] rounded-full p-[2.5px] sm:h-[144px] sm:w-[144px]"
+              className="gold-ring h-[132px] w-[132px] shrink-0 rounded-full p-[2.5px] sm:h-[144px] sm:w-[144px]"
               aria-label={`Foto de ${config.brandName}`}
             >
-              <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-[#0D0C0A]">
+              <div className="relative isolate flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-[#0D0C0A]">
                 {showProfilePhoto ? (
                   <img
                     src={config.profilePhotoUrl}
                     alt={config.brandName}
                     referrerPolicy="no-referrer"
                     onError={() => setProfileImgFailed(true)}
-                    className="h-full w-full origin-[43%_0%] translate-x-[7%] scale-[1.45] object-cover object-top"
+                    className="h-full w-full origin-[43%_0%] translate-x-[7%] scale-[1.45] object-cover object-top [backface-visibility:hidden]"
                   />
                 ) : (
                   <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-[#1D1812] via-[#100E0B] to-[#080706]">
@@ -125,10 +125,7 @@ export default function App() {
           </div>
 
           {/* Brand Name */}
-          <h1
-            className="mt-4 font-serif text-[34px] leading-[1.08] font-medium tracking-[0.02em] text-[#F5F1E8]"
-            style={{ textWrap: 'balance' }}
-          >
+          <h1 className="mt-4 font-serif text-[34px] leading-[1.15] font-medium tracking-[0.02em] text-[#F5F1E8]">
             {config.brandName}
           </h1>
 
@@ -147,11 +144,11 @@ export default function App() {
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0A0908]/12 text-[#0A0908]">
               <Calendar className="h-5 w-5" strokeWidth={1.85} />
             </span>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-[15.5px] leading-tight font-semibold tracking-[-0.01em] text-[#0A0908]">
+            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <span className="block text-[15.5px] leading-[1.3] font-semibold tracking-[-0.01em] text-[#0A0908]">
                 {config.bookingTitle}
               </span>
-              <span className="mt-0.5 block truncate text-[12.5px] font-medium text-[#2A2213]">
+              <span className="block text-[12.5px] leading-[1.35] font-medium text-[#2A2213]">
                 {config.bookingSubtitle}
               </span>
             </span>
@@ -179,11 +176,11 @@ export default function App() {
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#C9A45C]/20 bg-[#191612] text-[#D8B978]">
                   <HighlightIcon name={card.icon} />
                 </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[14.5px] leading-tight font-medium text-[#F5F1E8]">
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="block text-[14.5px] leading-[1.3] font-medium text-[#F5F1E8]">
                     {card.title}
                   </span>
-                  <span className="mt-0.5 block truncate text-[12px] text-[#9E9689]">
+                  <span className="block text-[12px] leading-[1.35] text-[#9E9689]">
                     {card.description}
                   </span>
                 </span>
@@ -201,11 +198,10 @@ export default function App() {
         {/* ============================================================
             6. SEGUNDA SEÇÃO — NOSSOS SERVIÇOS (3 linhas × 3 colunas)
            ============================================================ */}
-        <section id="servicos" aria-labelledby="servicos-heading">
+        <section id="servicos" aria-labelledby="servicos-heading" className="isolate">
           <h2
             id="servicos-heading"
-            className="text-center font-serif text-[30px] leading-[1.15] font-normal text-[#F5F1E8]"
-            style={{ textWrap: 'balance' }}
+            className="text-center font-serif text-[30px] leading-[1.2] font-normal text-[#F5F1E8]"
           >
             {config.servicesHeadingLead}{' '}
             <span className="italic text-[#DEC07D]">{config.servicesHeadingAccent}</span>
@@ -223,7 +219,7 @@ export default function App() {
                   href={safeHref}
                   target={isExternal ? '_blank' : undefined}
                   rel={isExternal ? 'noopener noreferrer' : undefined}
-                  className="dark-luxury-card group flex min-h-[122px] flex-col items-center justify-between gap-2 rounded-2xl px-1.5 py-3 text-center transition-transform active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A45C] sm:min-h-[132px] sm:px-2 sm:py-3.5"
+                  className="dark-luxury-card group flex min-h-[126px] flex-col items-center justify-between gap-2 rounded-2xl px-1.5 py-3 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A45C] sm:min-h-[136px] sm:px-2 sm:py-3.5"
                 >
                   <span
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors sm:h-10 sm:w-10 ${
@@ -242,13 +238,13 @@ export default function App() {
                     />
                   </span>
 
-                  <span className="flex flex-1 items-center justify-center text-[10.5px] leading-[1.24] font-medium text-[#F5F1E8] [text-wrap:balance] sm:text-[11.5px]">
+                  <span className="block w-full break-words text-[10.5px] leading-[1.3] font-medium text-[#F5F1E8] sm:text-[11.5px]">
                     {service.label}
                   </span>
 
                   {service.price && (
                     <span
-                      className={`w-full truncate text-[10.5px] leading-none sm:text-[11.5px] ${
+                      className={`block w-full shrink-0 text-[10.5px] leading-[1.2] sm:text-[11.5px] ${
                         isActionTile
                           ? 'font-medium text-[#9E9689] group-hover:text-[#D8B978]'
                           : 'tabular-nums font-semibold text-[#E7CC8F]'
@@ -322,7 +318,7 @@ export default function App() {
             <div
               ref={productionsTrackRef}
               onScroll={updateProductionsScrollState}
-              className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-5 pb-1"
+              className="no-scrollbar isolate -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-5 pb-1 [-webkit-overflow-scrolling:touch]"
             >
               {config.productions.map((item) => {
                 const safePermalink = isSafeUrl(item.permalink)
@@ -390,11 +386,10 @@ export default function App() {
         {/* ============================================================
             8. QUARTA SEÇÃO — VENHA NOS VISITAR
            ============================================================ */}
-        <section id="visitar" aria-labelledby="visitar-heading">
+        <section id="visitar" aria-labelledby="visitar-heading" className="isolate">
           <h2
             id="visitar-heading"
-            className="text-center font-serif text-[30px] leading-[1.15] font-normal text-[#F5F1E8]"
-            style={{ textWrap: 'balance' }}
+            className="text-center font-serif text-[30px] leading-[1.2] font-normal text-[#F5F1E8]"
           >
             {config.visitHeadingLead}{' '}
             <span className="italic text-[#DEC07D]">{config.visitHeadingAccent}</span>
@@ -601,7 +596,7 @@ export default function App() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Falar pelo WhatsApp"
-        className="fixed right-5 bottom-5 z-40 flex h-[58px] w-[58px] items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_-6px_rgba(37,211,102,0.55)] transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
+        className="fixed right-[max(1.25rem,env(safe-area-inset-right))] bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 flex h-[58px] w-[58px] items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_-6px_rgba(37,211,102,0.55)] transition-transform duration-200 hover:scale-105 active:scale-95 [backface-visibility:hidden] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
       >
         <WhatsAppIcon className="h-7 w-7" />
       </a>

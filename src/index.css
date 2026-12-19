@@ -18,12 +18,18 @@ html {
   background-color: #050505;
   color: #f5f1e8;
   font-family: var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
   background-color: #050505;
   color: #f5f1e8;
-  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  min-height: 100dvh;
+  overflow-x: clip;
 }
 
 /* Luminous dark-and-gold ambient backdrop inspired by luxury editorial pages */
