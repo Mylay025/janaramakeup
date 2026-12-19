@@ -25,14 +25,14 @@ export function JanaMonogramLogo({ className = 'h-full w-full' }: { className?: 
       </text>
       <defs>
         <linearGradient id="jmGold" x1="12" y1="12" x2="108" y2="108" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#F0D89E" />
-          <stop offset="0.5" stopColor="#C9A45C" />
-          <stop offset="1" stopColor="#8A672B" />
+          <stop stopColor="#FFF0EA" />
+          <stop offset="0.45" stopColor="#F3C8C9" />
+          <stop offset="1" stopColor="#765451" />
         </linearGradient>
         <linearGradient id="jmGoldText" x1="34" y1="30" x2="86" y2="86" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#F5E2B3" />
-          <stop offset="0.55" stopColor="#D4AF66" />
-          <stop offset="1" stopColor="#A67E35" />
+          <stop stopColor="#FFF0EA" />
+          <stop offset="0.55" stopColor="#F3C8C9" />
+          <stop offset="1" stopColor="#E7DDD7" />
         </linearGradient>
       </defs>
     </svg>
@@ -62,8 +62,8 @@ export function SubtleMapArtwork() {
       className="h-full w-full"
       aria-hidden="true"
     >
-      <rect width="400" height="220" fill="#0D0C0A" />
-      <g stroke="#C9A45C" strokeOpacity="0.14" strokeWidth="1">
+      <rect width="400" height="220" fill="#0D0A0A" />
+      <g stroke="#765451" strokeOpacity="0.34" strokeWidth="2">
         <path d="M-10 48L410 72" />
         <path d="M-10 112L410 96" />
         <path d="M-10 168L410 184" />
@@ -72,12 +72,12 @@ export function SubtleMapArtwork() {
         <path d="M244 -10L264 230" />
         <path d="M332 -10L318 230" />
       </g>
-      <g stroke="#C9A45C" strokeOpacity="0.26" strokeWidth="1.5">
+      <g stroke="#F3C8C9" strokeOpacity="0.35" strokeWidth="1.5">
         <path d="M0 144C95 130 160 110 212 110C275 110 330 88 400 78" />
         <path d="M188 0L210 220" />
       </g>
-      <circle cx="200" cy="110" r="34" stroke="#C9A45C" strokeOpacity="0.22" strokeWidth="1" />
-      <circle cx="200" cy="110" r="18" fill="#C9A45C" fillOpacity="0.14" />
+      <circle cx="200" cy="110" r="34" stroke="#E7DDD7" strokeOpacity="0.22" strokeWidth="1" />
+      <circle cx="200" cy="110" r="18" fill="#F3C8C9" fillOpacity="0.22" />
     </svg>
   );
 }

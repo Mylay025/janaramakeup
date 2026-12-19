@@ -3,20 +3,18 @@
 @theme {
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
-  --color-obsidian: #050505;
-  --color-obsidian-card: #0e0d0b;
-  --color-obsidian-elevated: #141210;
-  --color-gold-light: #e7cc8f;
-  --color-gold: #c9a45c;
-  --color-gold-deep: #9c7634;
-  --color-ivory: #f5f1e8;
-  --color-muted: #9e9689;
+  --color-beige-grey: #e7ddd7;
+  --color-rose-nude: #fff0ea;
+  --color-rose-blush: #f3c8c9;
+  --color-coffee: #765451;
+  --color-coffee-deep: #4e3533;
+  --color-coffee-muted: #8a6965;
 }
 
 html {
   scroll-behavior: smooth;
   background-color: #050505;
-  color: #f5f1e8;
+  color: #fff0ea;
   font-family: var(--font-sans);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -25,61 +23,65 @@ html {
 
 body {
   background-color: #050505;
-  color: #f5f1e8;
+  color: #fff0ea;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   min-height: 100dvh;
   overflow-x: clip;
 }
 
-/* Luminous dark-and-gold ambient backdrop inspired by luxury editorial pages */
+/* Deep black canvas with subtle ambient glows in Marrom café (#765451), Rosa blush (#F3C8C9) and Bege acinzentado (#E7DDD7) */
 .ambient-gold-canvas {
   background-color: #050505;
   background-image:
-    radial-gradient(65% 420px at 50% -60px, rgba(201, 164, 92, 0.22) 0%, rgba(201, 164, 92, 0.06) 45%, transparent 78%),
-    radial-gradient(50% 340px at 85% 42%, rgba(201, 164, 92, 0.08) 0%, transparent 70%),
-    radial-gradient(55% 360px at 15% 74%, rgba(201, 164, 92, 0.09) 0%, transparent 72%),
-    radial-gradient(60% 380px at 50% 100%, rgba(201, 164, 92, 0.14) 0%, transparent 76%);
+    radial-gradient(62% 380px at 50% -60px, rgba(118, 84, 81, 0.34) 0%, rgba(243, 200, 201, 0.08) 48%, transparent 78%),
+    radial-gradient(48% 320px at 90% 38%, rgba(243, 200, 201, 0.09) 0%, transparent 72%),
+    radial-gradient(52% 340px at 10% 70%, rgba(118, 84, 81, 0.2) 0%, transparent 72%),
+    radial-gradient(65% 360px at 50% 100%, rgba(118, 84, 81, 0.16) 0%, transparent 78%);
 }
 
-/* Metallic gold button surface */
+/* Primary button surface in Marrom café (#765451) */
 .gold-surface {
-  background-image: linear-gradient(135deg, #ebd39a 0%, #c9a45c 48%, #a67f36 100%);
+  background-image: linear-gradient(135deg, #876360 0%, #765451 52%, #5e403d 100%);
+  border: 1px solid rgba(243, 200, 201, 0.28);
   box-shadow:
-    0 12px 32px -12px rgba(201, 164, 92, 0.55),
-    inset 0 1px 0 rgba(255, 248, 224, 0.45);
+    0 12px 30px -12px rgba(118, 84, 81, 0.55),
+    inset 0 1px 0 rgba(255, 240, 234, 0.24);
 }
 
 .gold-surface:hover {
-  background-image: linear-gradient(135deg, #f2dcab 0%, #d4af66 48%, #b38b3e 100%);
+  background-image: linear-gradient(135deg, #936d6a 0%, #7f5b58 52%, #694946 100%);
+  border-color: rgba(243, 200, 201, 0.45);
   box-shadow:
-    0 16px 36px -12px rgba(201, 164, 92, 0.68),
-    inset 0 1px 0 rgba(255, 248, 224, 0.58);
+    0 16px 34px -12px rgba(243, 200, 201, 0.28),
+    inset 0 1px 0 rgba(255, 240, 234, 0.34);
 }
 
-/* Dark graphite card surface with restrained hairline border */
+/* Refined dark card surface with Bege acinzentado & Rosa blush hairline */
 .dark-luxury-card {
-  background: linear-gradient(180deg, rgba(22, 20, 17, 0.94) 0%, rgba(12, 11, 9, 0.98) 100%);
-  border: 1px solid rgba(201, 164, 92, 0.18);
-  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  background: linear-gradient(180deg, rgba(24, 18, 17, 0.94) 0%, rgba(13, 10, 10, 0.98) 100%);
+  border: 1px solid rgba(231, 221, 215, 0.14);
+  box-shadow: 0 10px 26px -18px rgba(0, 0, 0, 0.85);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .dark-luxury-card:hover {
-  border-color: rgba(201, 164, 92, 0.42);
+  border-color: rgba(243, 200, 201, 0.42);
+  box-shadow: 0 12px 28px -16px rgba(118, 84, 81, 0.42);
 }
 
-/* Subtle gold hairline divider */
+/* Subtle divider blending Marrom café and Rosa blush */
 .gold-divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(201, 164, 92, 0.38) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(118, 84, 81, 0.45) 25%, rgba(243, 200, 201, 0.55) 50%, rgba(118, 84, 81, 0.45) 75%, transparent 100%);
 }
 
-/* Subtle gold ring around avatar and emblem */
+/* Delicate ring around avatar */
 .gold-ring {
-  background: linear-gradient(145deg, #f0d79e 0%, #c9a45c 45%, #755521 100%);
+  background: linear-gradient(145deg, #fff0ea 0%, #f3c8c9 42%, #765451 100%);
   box-shadow:
-    0 0 36px rgba(201, 164, 92, 0.24),
-    0 10px 28px rgba(0, 0, 0, 0.65);
+    0 0 34px rgba(243, 200, 201, 0.24),
+    0 12px 28px -10px rgba(0, 0, 0, 0.75);
 }
 
 /* Hide scrollbars cleanly for horizontal Reels gallery */
